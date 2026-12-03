@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Penguin's Little Universe · 3D Meshy Model Showcase (40 Models)</title>
+    <style>*{box-sizing:border-box;margin:0;padding:0}body{color:#fff;background:#0e1730;height:100vh;font-family:Fredoka,Nunito,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;display:flex;overflow:hidden}#sidebar{z-index:10;background:linear-gradient(#162552 0%,#101b3d 100%);border-right:3px solid #2b4590;flex-direction:column;width:300px;min-width:260px;height:100vh;display:flex}.side-header{background:linear-gradient(135deg,#2244a8,#19317a);border-bottom:2px solid #ffffff1a;padding:16px}.side-title{letter-spacing:.3px;align-items:center;gap:8px;font-size:18px;font-weight:800;display:flex}.side-sub{color:#b7d4ff;margin-top:4px;font-size:12px}.header-links{gap:8px;margin-top:10px;display:flex}.hbtn{text-align:center;cursor:pointer;border:2px solid #161242;border-radius:10px;flex:1;padding:7px 8px;font-size:12px;font-weight:700;text-decoration:none;transition:transform .1s;box-shadow:0 3px #161242}.hbtn:active{transform:translateY(2px);box-shadow:0 1px #161242}.hbtn.play{color:#0c2b0a;background:#58df4e}.hbtn.meshy{color:#2b1d00;background:#ffcf33}.tabs{border-bottom:1px solid #ffffff14;grid-template-columns:repeat(2,1fr);gap:6px;padding:10px 12px;display:grid}.tab{color:#c7dcff;cursor:pointer;background:#1b2e66;border:2px solid #2b4590;border-radius:10px;padding:6px 8px;font-size:12px;font-weight:700}.tab.active{color:#0b1a3d;background:#33b5ff;border-color:#fff}#model-list{flex-direction:column;flex:1;gap:6px;padding:8px 10px 20px;display:flex;overflow-y:auto}.m-item{cursor:pointer;text-align:left;color:#eef5ff;background:#ffffff0f;border:2px solid #0000;border-radius:12px;justify-content:space-between;align-items:center;width:100%;padding:9px 11px;transition:background .12s,border-color .12s;display:flex}.m-item:hover{background:#6fd0ff29}.m-item.active{background:linear-gradient(135deg,#2758d9,#1d44ad);border-color:#7ee3ff;box-shadow:0 4px 14px #2758d973}.m-name{font-size:13px;font-weight:700}.m-file{color:#9fc2ff;margin-top:2px;font-family:ui-monospace,monospace;font-size:11px}.m-badge{color:#ffe270;background:#ffcf3338;border-radius:999px;padding:2px 6px;font-size:10px;font-weight:800}#stage-wrap{flex:1;height:100vh;position:relative;overflow:hidden}#viewer-canvas{width:100%;height:100%;display:block}#top-bar{pointer-events:none;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;display:flex;position:absolute;top:14px;left:16px;right:16px}.card-pill{pointer-events:auto;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:#101b3dd6;border:2px solid #fff3;border-radius:14px;align-items:center;gap:10px;padding:8px 14px;display:flex;box-shadow:0 8px 24px #00000047}#active-title{font-size:17px;font-weight:800}#active-meta{color:#a7d5ff;font-size:12px}.ctrl-group{pointer-events:auto;flex-wrap:wrap;gap:8px;display:flex}.cbtn{color:#fff;cursor:pointer;background:#101b3de0;border:2px solid #ffffff40;border-radius:11px;padding:7px 12px;font-size:12px;font-weight:700;box-shadow:0 3px #0a0e22b3}.cbtn.on{color:#0b260b;background:#4ce05a;border-color:#161242}.cbtn.gold{color:#291b00;background:#ffcf33;border-color:#161242}#bottom-bar{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:#101b3dd9;border:2px solid #fff3;border-radius:14px;align-items:center;gap:10px;padding:8px 14px;display:flex;position:absolute;bottom:16px;left:50%;transform:translate(-50%)}#loading-overlay{pointer-events:none;text-shadow:0 2px 8px #0009;background:#0e173059;justify-content:center;align-items:center;font-size:16px;font-weight:800;display:none;position:absolute;inset:0}#loading-overlay.show{display:flex}@media (width<=760px){body{flex-direction:column-reverse}#sidebar{border-top:3px solid #2b4590;border-right:none;width:100%;height:42vh}#stage-wrap{height:58vh}}</style>
+    <script type="module" crossorigin src="./assets/viewer-CyRRScHm.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/toonShader-0kx46ho3.js">
+  </head>
+  <body>
+    <aside id="sidebar">
+      <div class="side-header">
+        <div class="side-title">🎨 Meshy 3D Models (40)</div>
+        <div class="side-sub">Drag to orbit 360° · Scroll to zoom · ← / → switch</div>
+        <div class="header-links">
+          <a class="hbtn play" href="./">🎮 Play Game</a>
+          <a class="hbtn meshy" href="./penguin-universe-all-40-models.zip" download>📦 ZIP (All 40)</a>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-cat="all">All (40)</button>
+        <button class="tab" data-cat="hero">Characters & Gear</button>
+        <button class="tab" data-cat="polar">Planet 1: Polar</button>
+        <button class="tab" data-cat="volcano">Planet 2: Volcano</button>
+      </div>
+      <div id="model-list"></div>
+    </aside>
+
+    <main id="stage-wrap">
+      <canvas id="viewer-canvas"></canvas>
+      <div id="loading-overlay">Loading 3D Model...</div>
+
+      <div id="top-bar">
+        <div class="card-pill">
+          <div>
+            <div id="active-title">Loading...</div>
+            <div id="active-meta">Select any model to inspect</div>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <button id="btn-toon" class="cbtn on">✨ 2D Toon Shader: ON</button>
+          <button id="btn-outline" class="cbtn on">🖍️ Outline: ON</button>
+          <button id="btn-spin" class="cbtn on">🔄 Auto-Spin: ON</button>
+          <button id="btn-anim" class="cbtn gold" style="display:none">🏃 Running: ON</button>
+          <button id="btn-bg" class="cbtn">🌤️ Polar Sky</button>
+          <a id="btn-dl" class="cbtn" href="#" download>⬇️ .GLB</a>
+        </div>
+      </div>
+
+      <div id="bottom-bar">
+        <button id="btn-prev" class="cbtn">⬅️ Prev</button>
+        <span id="counter" style="font-size:13px;font-weight:800;min-width:64px;text-align:center;">1 / 40</span>
+        <button id="btn-next" class="cbtn">Next ➡️</button>
+      </div>
+    </main>
+
+  </body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Penguin's Little Universe · Christmas & Volcano Mini Planets</title>
+    <script type="module" crossorigin src="./assets/main-Wi7XY-eD.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/toonShader-0kx46ho3.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-CWehCEbQ.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Top HUD (Supercell / Heroes Bold-Outline Cartoon Style!) -->
+      <div class="hud-top">
+        <div class="hud-left-col">
+          <div class="brand-pill">
+            <div class="brand-avatar" id="brand-icon-slot"></div>
+            <div class="brand-text">
+              <strong id="world-title">Planet 1 · Christmas Frosty Isle</strong>
+              <span id="goal-hint">Step on the white square pad to expand your planet!</span>
+            </div>
+          </div>
+
+          <div class="progress-row">
+            <div class="hud-progress">
+              <div class="progress-label">
+                <span class="lvl-badge" id="lvl-badge">P1</span>
+                <span id="progress-text">0 / 19</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+
+            <button id="btn-sleigh" class="status-chip sleigh hidden" title="Toggle Reindeer Sleigh (R)">
+              🦌 Sleigh ON (R)
+            </button>
+            <div id="heat-badge" class="status-chip heat hidden">
+              <span class="inline-ico" id="heat-ico-slot"></span>
+              <span id="heat-badge-text">Overheated (-38%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark-Navy Currency Bars with Oversized Cartoon SVG Icons (Exact Heroes UI Reference!) -->
+        <div class="resource-pills">
+          <div class="currency-bar res-core" title="Planet Star Cores (Required for Portal / Citadel!)">
+            <span class="currency-ico" data-icon="core"></span>
+            <span class="currency-val" id="res-core">0</span>
+          </div>
+          <div class="currency-bar res-wood" id="pill-wood" title="Christmas Pine Wood">
+            <span class="currency-ico" data-icon="wood"></span>
+            <span class="currency-val" id="res-wood">0</span>
+          </div>
+          <div class="currency-bar res-ore hidden" id="pill-ore" title="Volcanic Basalt Ore">
+            <span class="currency-ico" data-icon="ore"></span>
+            <span class="currency-val" id="res-ore">0</span>
+          </div>
+          <div class="currency-bar res-ingot hidden" id="pill-ingot" title="Refined Magma Ingots">
+            <span class="currency-ico" data-icon="ingot"></span>
+            <span class="currency-val" id="res-ingot">0</span>
+          </div>
+          <div class="currency-bar res-crystal" title="Ice / Ruby Crystals">
+            <span class="currency-ico" data-icon="crystal"></span>
+            <span class="currency-val" id="res-crystal">0</span>
+          </div>
+          <div class="currency-bar res-gold" title="Treasure Gold">
+            <span class="currency-ico" data-icon="gold"></span>
+            <span class="currency-val" id="res-gold">0</span>
+          </div>
+          <div class="currency-bar res-fish" id="pill-fish" title="Fresh Polar Fish">
+            <span class="currency-ico" data-icon="fish"></span>
+            <span class="currency-val" id="res-fish">0</span>
+          </div>
+          <button class="currency-bar res-soup clickable" id="btn-eat-soup" title="Press F or click for 25s Turbo Speed & Harvest Boost!">
+            <span class="currency-ico" id="soup-icon-slot" data-icon="soup"></span>
+            <span class="currency-val" id="res-soup">0</span>
+            <span class="soup-tag" id="soup-buff-tag">F</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ocean Fishing Mini-Game Bar -->
+      <div id="fishing-hud" class="fishing-hud hidden">
+        <div class="fishing-header">
+          <span id="fishing-status">🎣 Casting into the polar sea...</span>
+          <button id="btn-reel-now" class="arcade-btn gold sm hidden">⚡ REEL! (Space)</button>
+        </div>
+        <div class="fishing-track">
+          <div class="fishing-sweetspot"></div>
+          <div class="fishing-fill" id="fishing-fill"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Quick Controls (Chunky Arcade Bevel Buttons!) -->
+      <div class="hud-bottom">
+        <div class="controls-hint">
+          <span><b>WASD / Drag</b> Move</span>
+          <span>·</span>
+          <span><b>F</b> Boost</span>
+          <span>·</span>
+          <span><b>E</b> Heroes & Gear</span>
+        </div>
+        <div class="action-buttons">
+          <button id="btn-wardrobe" class="arcade-btn green" title="Penguin Heroes, Outfits & Gear Shop (E)">🧥 Heroes & Gear (E)</button>
+          <button id="btn-showcase" class="arcade-btn blue" title="Orbit Mini-Planet Camera (C)">🪐 Planet Cam (C)</button>
+          <button id="btn-meshy" class="arcade-btn gold" title="Hot-swap Meshy .glb Models (M)">🧩 Meshy (M)</button>
+          <button id="btn-mute" class="arcade-btn dark" title="Toggle Audio">🔊</button>
+        </div>
+      </div>
+
+      <div id="warp-flash" class="warp-flash hidden"></div>
+      <div id="toast-container" class="toast-container"></div>
+      <div id="popup-layer" class="popup-layer"></div>
+
+      <div id="joystick-base" class="joystick-base hidden">
+        <div id="joystick-knob" class="joystick-knob"></div>
+      </div>
+
+      <!-- Heroes-Style Penguin Outfits, Suits & Spin-Tools Shop (Reference UI Match!) -->
+      <div id="wardrobe-modal" class="modal-backdrop hidden">
+        <div class="heroes-panel">
+          <div class="heroes-topbar">
+            <button id="btn-close-wardrobe" class="back-btn">◀</button>
+            <h2>Penguin Heroes & Gear</h2>
+            <div class="heroes-currencies" id="shop-currencies"></div>
+          </div>
+
+          <div class="heroes-stage">
+            <div class="hero-avatar-ring" id="hero-stage-icon"></div>
+            <div class="hero-meta">
+              <div class="hero-title-row">
+                <span class="rarity-pill" id="hero-rarity">Rare</span>
+                <strong id="hero-loadout-name">Polar Explorer Penguin</strong>
+              </div>
+              <div class="hero-stat-grid" id="hero-stat-grid"></div>
+            </div>
+          </div>
+
+          <div id="shop-body" class="heroes-scroll"></div>
+        </div>
+      </div>
+
+      <!-- Meshy 3D Model Hot-Swap Drawer -->
+      <aside id="meshy-drawer" class="meshy-drawer hidden">
+        <div class="drawer-header">
+          <div>
+            <h3>🧩 Meshy 3D Asset Slots</h3>
+            <p>Drop Meshy <code>.glb</code> files into <code>public/models/</code> or drag onto any slot to hot-swap live!</p>
+          </div>
+          <button id="btn-close-drawer" class="close-btn">✕</button>
+        </div>
+        <div id="model-slot-list" class="model-slot-list"></div>
+      </aside>
+
+      <!-- Planet 2 Arrival Heat Warning Modal -->
+      <div id="heat-warning-modal" class="modal-backdrop hidden">
+        <div class="victory-card heat-card">
+          <div class="victory-badge heat-badge-pill">🌋 ONE-WAY ARRIVAL · EXTREME HEAT!</div>
+          <h2>🥵 It's Too Hot for a Penguin!</h2>
+          <p>
+            The arrival portal shattered behind you! Because penguins hate volcano heat, your move speed is <b>slowed by 38%</b>.<br /><br />
+            👉 Mine <b>Basalt Ore</b>, build the eastern <b>Lava Bridge</b> to the <b>Cryo Suit Lab</b>, and equip the <b>Cryo Heatproof Suit (E)</b> to zoom at full speed!
+          </p>
+          <div class="victory-actions">
+            <button id="btn-heat-ok" class="arcade-btn gold">Got it! Craft Cryo Suit 🦺</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Victory Modal -->
+      <div id="victory-modal" class="modal-backdrop hidden">
+        <div class="victory-card">
+          <div class="victory-badge">🏆 MINI UNIVERSE CONQUERED!</div>
+          <h2>Golden Volcano Citadel Crowned! 🐧🌋👑</h2>
+          <p>You conquered Christmas Frosty Isle with Rudolph's Sleigh, survived the one-way shattered portal, beat the volcano heat in your Cryo Suit, and crowned the Golden Volcano Citadel!</p>
+          <div class="victory-actions">
+            <button id="btn-victory-showcase" class="arcade-btn gold">🪐 Orbit Planet Cam</button>
+            <button id="btn-victory-continue" class="arcade-btn green">Keep Exploring</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
